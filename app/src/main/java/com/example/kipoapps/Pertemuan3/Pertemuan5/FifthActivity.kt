@@ -1,5 +1,6 @@
-package com.example.kipoapps.Pertemuan3.Pertemuan5
+package com.example.kipoapps.pertemuan_5
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -13,7 +14,7 @@ import com.example.kipoapps.databinding.ActivityFifthBinding
 
 class FifthActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityFifthBinding
+    lateinit var binding: ActivityFifthBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,38 +29,52 @@ class FifthActivity : AppCompatActivity() {
             insets
         }
 
-        // Setup Toolbar
+        // 🔥 TOOLBAR (TIRU DARI MODUL)
         setSupportActionBar(binding.toolbar)
-        supportActionBar?.apply {
-            title = "Activity Fifth"
-            subtitle = "Ini adalah subtitle"
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
+
+
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setHomeAsUpIndicator(androidx.appcompat.R.drawable.abc_ic_ab_back_material)
+
+        // 🔥 BUTTON KE WEBVIEW
+        binding.btnWeb.setOnClickListener {
+            startActivity(Intent(this, WebViewActivity::class.java))
         }
     }
 
-    // --- TAMBAHKAN INI UNTUK MEMUNCULKAN MENU ---
+    // 🔥 WAJIB BIAR TITIK 3 MUNCUL (OPTION MENU)
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
-    // --- PERBAIKAN LOGIKA KLIK MENU ---
+    // 🔥 HANDLE SEMUA MENU
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
+        when(item.itemId){
+
             android.R.id.home -> {
-                onBackPressedDispatcher.onBackPressed()
-                true
+                finish()
+                return true
             }
-            R.id.action_search -> {
-                Toast.makeText(this, "Search Clicked", Toast.LENGTH_SHORT).show()
-                true
+
+            R.id.menu_home -> {
+                finish()
             }
-            R.id.action_settings -> {
-                Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
-                true
+
+            R.id.menu_web -> {
+                startActivity(Intent(this, WebViewActivity::class.java))
             }
-            else -> super.onOptionsItemSelected(item)
+
+            R.id.menu_dark -> {
+                item.isChecked = !item.isChecked
+                Toast.makeText(this, "Dark Mode Dipilih", Toast.LENGTH_SHORT).show()
+            }
+
+            R.id.menu_light -> {
+                item.isChecked = !item.isChecked
+                Toast.makeText(this, "Light Mode Dipilih", Toast.LENGTH_SHORT).show()
+            }
         }
+        return super.onOptionsItemSelected(item)
     }
 }

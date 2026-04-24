@@ -3,13 +3,36 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_search"
-        android:icon="@android:drawable/ic_menu_search"
-        android:title="Search"
-        app:showAsAction="ifRoom" />
+        android:id="@+id/menu_home"
+        android:title="Home"
+        android:icon="@drawable/ic_home"
+        app:showAsAction="ifRoom"/>
 
     <item
-        android:id="@+id/action_settings"
+        android:id="@+id/menu_web"
+        android:title="Buka Web"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/menu_settings"
         android:title="Settings"
-        app:showAsAction="never" />
+        app:showAsAction="never">
+
+        <menu>
+            <group
+                android:id="@+id/group_theme"
+                android:checkableBehavior="single">
+
+                <item
+                    android:id="@+id/menu_dark"
+                    android:title="Dark Mode" />
+
+                <item
+                    android:id="@+id/menu_light"
+                    android:title="Light Mode"
+                    android:checked="true" />
+            </group>
+        </menu>
+    </item>
+
 </menu>
